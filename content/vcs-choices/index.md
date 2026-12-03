@@ -42,7 +42,7 @@ on-demand/as-needed. Git's sparse-checkout limits the working copy to the parts 
 Git, configures partial clone, sparse-checkout and other large-repo settings in one go{{< ext url="https://git-scm.com/docs/scalar" >}}.
 
 Git also has Submodules{{< ext url="https://git-scm.com/docs/git-submodule" >}} and 
-Subtrees{{< ext url="https://blogs.atlassian.com/2013/05/alternatives-to-git-submodule-git-subtree" >}} to allow large 
+Subtrees{{< ext url="https://web.archive.org/web/20170302223807/https://blogs.atlassian.com/2013/05/alternatives-to-git-submodule-git-subtree/" >}} to allow large 
 federations of modules, within one cloneable set.  For their 
  Android initiative, Google made Git-repo{{< ext url="http://source.android.com/source/using-repo.html" >}} too.
 

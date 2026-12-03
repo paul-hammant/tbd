@@ -167,7 +167,7 @@ abandoned for a multi-branch model.
             <td style="padding: 2px" valign="top">14 Oct 2013, Blog entry</td>
         </tr>
         <tr>
-            <td style="border-top: 0px; padding: 2px" valign="top"><a href="http://www.alwaysagileconsulting.com/articles/application-pattern-verify-branch-by-abstraction">Application Pattern: Verify Branch By Abstraction</a></td>
+            <td style="border-top: 0px; padding: 2px" valign="top"><a href="https://web.archive.org/web/20170815074655/http://www.alwaysagileconsulting.com:80/articles/application-pattern-verify-branch-by-abstraction/">Application Pattern: Verify Branch By Abstraction</a></td>
         </tr>
     </table>
     <table style="border: 0; box-shadow: none">

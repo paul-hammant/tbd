@@ -152,7 +152,7 @@ Problematic 'distance' has a few tangible examples:
             <td style="padding: 2px" valign="top">16 Jun 2015, Blog Entry</td>
         </tr>
         <tr>
-            <td style="border-top: 0px; padding: 2px" valign="top"><a href="http://www.alwaysagileconsulting.com/articles/organisation-pattern-trunk-based-development">Organization Pattern: Trunk-Based Development</a></td>
+            <td style="border-top: 0px; padding: 2px" valign="top"><a href="https://web.archive.org/web/20171022212802/http://www.alwaysagileconsulting.com:80/articles/organisation-pattern-trunk-based-development/">Organization Pattern: Trunk-Based Development</a></td>
         </tr>
     </table>
     <table style="border: 0; box-shadow: none">

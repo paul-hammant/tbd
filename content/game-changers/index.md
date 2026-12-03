@@ -155,7 +155,7 @@ omnipresent too - a decision made to move HEAD was instantly available without '
 
 ![](to_tbd3.png)
 
-Martin Fowler and Matt Foemmel{{< ext url="http://blog.foemmel.com" >}} wrote an influential article "Continuous
+Martin Fowler and Matt Foemmel{{< ext url="https://web.archive.org/web/20160818201807/http://blog.foemmel.com:80/" >}} wrote an influential article "Continuous
 Integration" in 2000{{< ext url="https://www.martinfowler.com/articles/originalContinuousIntegration.html" >}},
 calling out this one part of XP. Martin greatly updated it in 2006
 {{< ext url="https://www.martinfowler.com/articles/continuousIntegration.html" >}}.
@@ -164,7 +164,7 @@ calling out this one part of XP. Martin greatly updated it in 2006
 
 ![](to_tbd3.png)
 
-Martin's ThoughtWorks colleagues (Alden Almagro{{< ext url="http://aldenalmagro.com/resume.html" >}},
+Martin's ThoughtWorks colleagues (Alden Almagro{{< ext url="https://web.archive.org/web/20100113221019/http://aldenalmagro.com:80/resume.html" >}},
 Paul Julius{{< ext url="http://www.pauljulius.com" >}},
 Jason Yip{{< ext url="http://jchyip.blogspot.com" >}}) went on to build the then-dominant
 "Cruise Control"{{< ext url="http://cruisecontrol.sourceforge.net" >}} starting in early 2001 (for CVS, StarTeam). This was a
@@ -478,7 +478,7 @@ to describe the multi-year
 
 ![](to_tbd1.png)
 
-TravisCI was the first{{< ext url="https://blog.travis-ci.com/announcing-pull-request-support" >}} CI service to 
+TravisCI was the first{{< ext url="https://web.archive.org/web/20201111211443/https://blog.travis-ci.com/announcing-pull-request-support/" >}} CI service to 
 automatically predict a GitHub pull-request's mergeability AND build success/failure 
 as if they had landed in main/trunk. Specifically:
 
@@ -495,8 +495,8 @@ this CI setup **regardless of their branching model**. Yes, even the long-lived 
 though they'll be challenged to stay 'green' the whole time, and remain eminently and automatically mergeable back to
 the mainline/main.
 
-A few months later, Team City implemented the same feature - {{< ext url="http://tech.labs.oliverwyman.com/blog/2013/01/13/continuous-integration-for-github-pull-requests-with-teamcity/" >}}, 
-and a year later Snap-CI also did{{< ext url="https://blog.snap-ci.com/blog/2013/11/07/automatic-branch-tracking-and-integration/" >}} 
+A few months later, Team City implemented the same feature - {{< ext url="https://web.archive.org/web/20190825011731/https://tech.labs.oliverwyman.com/blog/2013/01/13/continuous-integration-for-github-pull-requests-with-teamcity/" >}}, 
+and a year later Snap-CI also did{{< ext url="https://web.archive.org/web/20170705083102/https://blog.snap-ci.com/blog/2013/11/07/automatic-branch-tracking-and-integration/" >}} 
 
 What is a reality
 in 2017 is that the high bar is every commit, **every branch**, with that speculative merge, and elastically scaled so
@@ -597,7 +597,7 @@ and pre-1.0, and neither is widely used outside its home companies and enthusias
 ![](to_tbd2.png)
 
 Graydon Hoare, the creator of Rust, wrote a bot called Bors in 2013{{< ext url="https://github.com/graydon/bors" >}} to enforce what he
-called "the not rocket science rule"{{< ext url="https://graydon.livejournal.com/186550.html" >}}: automatically maintain a repository of
+called "the not rocket science rule"{{< ext url="https://web.archive.org/web/20201129215904/https://graydon.livejournal.com/186550.html" >}}: automatically maintain a repository of
 code that always passes all the tests. Each approved change was merged onto the latest trunk and built, before the trunk was advanced to that
 result. Homu and then bors-ng{{< ext url="https://github.com/bors-ng/bors-ng" >}} generalized that for any GitHub project, and OpenStack's
 Zuul{{< ext url="https://zuul-ci.org/" >}} did the same for Gerrit. GitLab added merge trains in version 12.0, and GitHub made its merge queue
@@ -646,7 +646,7 @@ more branches and more open pull requests in flight, rather than to make review 
             <td style="padding: 2px" valign="top">14 Jan 2015, Blog entry</td>
         </tr>
         <tr>
-            <td style="border-top: 0px; padding: 2px" valign="top"><a href="http://dizzythinks.net/from-212-days-to-212-seconds-the-birth-of-devops.html">From 2½ Days to 2½ Seconds - the Birth of DevOps</a></td>
+            <td style="border-top: 0px; padding: 2px" valign="top"><a href="https://web.archive.org/web/20170317122409/http://dizzythinks.net/from-212-days-to-212-seconds-the-birth-of-devops.html">From 2½ Days to 2½ Seconds - the Birth of DevOps</a></td>
         </tr>
     </table>
     <table style="border: 0; box-shadow: none">

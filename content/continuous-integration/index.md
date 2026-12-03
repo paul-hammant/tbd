@@ -185,7 +185,7 @@ information on the high commit rate CI stuff. Note too that they do not have a t
 
 ## Industry CI daemon confusion
 
-ThoughtWorks commissioned a survey - "No One Agrees How to Define CI or CD"{{< ext url="https://blog.snap-ci.com/blog/2016/07/26/continuous-delivery-integration-devops-research" >}}.   
+ThoughtWorks commissioned a survey - "No One Agrees How to Define CI or CD"{{< ext url="https://web.archive.org/web/20170705130035/https://blog.snap-ci.com/blog/2016/07/26/continuous-delivery-integration-devops-research/" >}}.   
 That the hypothesis of Continuous Integration being thought of as compatible with branching models other than Trunk-Based Development
 was, unfortunately, shown to be true. Their chief scientist, Martin Fowler, writes about the general effect in his "Semantic Diffusion"
 article{{< ext url="https://martinfowler.com/bliki/SemanticDiffusion.html" >}}. 
@@ -219,7 +219,7 @@ branch too.
 * Microsoft's TFS platform{{< ext url="https://www.visualstudio.com/tfs" >}} - on-premises install (built into larger platform)
 * Codefresh{{< ext url="https://codefresh.io" >}} - cloud, on-premises and hybrid (bring your own runner) install
 
-Note, for Jenkins, you can now use Pipeline DSL scripts (or Groovy) {{< ext url="https://jenkins.io/doc/book/pipeline/" >}} (formerly Workflow), or you can use Jenkins with GroupOn's DotCI{{< ext url="https://github.com/groupon/DotCi" >}} to co-locate the config
+Note, for Jenkins, you can now use Pipeline DSL scripts (or Groovy) {{< ext url="https://jenkins.io/doc/book/pipeline/" >}} (formerly Workflow), or you can use Jenkins with GroupOn's DotCI{{< ext url="https://web.archive.org/web/20201112031159/https://github.com/groupon/DotCi" >}} to co-locate the config
 with the thing being built/verified in source-control.
 
 # References elsewhere

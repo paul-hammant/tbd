@@ -318,7 +318,7 @@ Lastly, Microsoft in their movement away from legacy VCS choices and branching m
             <td style="padding: 2px" valign="top">6 Mar 2017, Blog entry</td>
         </tr>
         <tr>
-            <td style="border-top: 0px; padding: 2px" valign="top"><a href="https://eng.uber.com/ios-monorepo/">Faster Together: Uber Engineering’s iOS Monorepo</a></td>
+            <td style="border-top: 0px; padding: 2px" valign="top"><a href="https://web.archive.org/web/20201203223153/https://eng.uber.com/ios-monorepo/">Faster Together: Uber Engineering’s iOS Monorepo</a></td>
         </tr>
     </table>
     <table style="border: 0; box-shadow: none">

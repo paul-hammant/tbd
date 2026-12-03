@@ -41,7 +41,7 @@ weight: 131
 by Jez Humble and Dave Farley<br/>
 <a href="http://amzn.to/1QBJM7k"><strong>Amazon</strong> (hardback, kindle)</a><br />
 <a href="http://bit.ly/jez-cd-ebook"><strong>InformIT</strong> (pdf, epub, mobi)</a><br />
-Translations: <a href="http://www.amazon.cn/gp/product/B005V9BB1M?tag=contindelive-20">中文</a> | <a href="http://www.amazon.co.jp/dp/4048707876?tag=contindelive-20">日本語</a> | <a href="http://acornpub.co.kr/book/continuous-delivery">한국말</a> | <a href="http://www.grupoa.com.br/livros/engenharia-de-software-e-metodos-ageis/entrega-continua/9788582601037">português</a></p></div>
+Translations: <a href="http://www.amazon.cn/gp/product/B005V9BB1M?tag=contindelive-20">中文</a> | <a href="http://www.amazon.co.jp/dp/4048707876?tag=contindelive-20">日本語</a> | <a href="https://web.archive.org/web/20201201050818/http://acornpub.co.kr/book/continuous-delivery">한국말</a> | <a href="https://web.archive.org/web/20160313150920/http://www.grupoa.com.br/livros/engenharia-de-software-e-metodos-ageis/entrega-continua/9788582601037">português</a></p></div>
 
 ## Lean Enterprise (January 3, 2015)
 
@@ -52,7 +52,7 @@ Translations: <a href="http://www.amazon.cn/gp/product/B005V9BB1M?tag=contindeli
         by Jez Humble, Joanne Molesky and Barry O'Reilly
         <br/>
         <a href="http://bit.ly/lean-enterprise-paper"><strong>Amazon </strong>(hardback, kindle)</a><br/>
-        <a href="http://bit.ly/lean-enterprise-ebook"><strong>O'Reilly </strong>(pdf, epub, mobi)</a><br/>
+        <a href="https://web.archive.org/web/20200513151445/http://shop.oreilly.com/product/0636920030355.do"><strong>O'Reilly </strong>(pdf, epub, mobi)</a><br/>
         Translations: <a href="http://www.amazon.cn/dp/B01AS1ORWM?tag=contindelive-20">中文</a> | 
         <a href="https://www.amazon.co.jp/dp/4873117747?tag=contindelive-20">日本語</a> | 
         <a href="https://www.amazon.de/dp/396009020X?tag=contindelive-20">Deutsch</a> | 
@@ -85,7 +85,7 @@ Translations: <a href="http://www.amazon.cn/gp/product/B005V9BB1M?tag=contindeli
         <br/>
         <a href="https://www.amazon.com/dp/B01M9ASFQ3"><strong>Amazon </strong>(hardback, kindle)</a>
         <br/>
-        <a href="http://shop.oreilly.com/product/9781942788003.do"><strong>O'Reilly </strong>(pdf, epub, mobi)</a>
+        <a href="https://web.archive.org/web/20200520143146/http://shop.oreilly.com:80/product/9781942788003.do"><strong>O'Reilly </strong>(pdf, epub, mobi)</a>
         <br/>
     </p>
     <br clear="all"/>
@@ -149,7 +149,7 @@ Translations: <a href="http://www.amazon.cn/gp/product/B005V9BB1M?tag=contindeli
         version control of everything required to reproduce production environments<span style="font-size: 120%">&rdquo;</span>
         <br/>by Puppet Labs
         <br/>
-        <a href="https://puppet.com/resources/white-paper/2015-state-devops-report"><strong>Puppet's download form for the report</strong></a>
+        <a href="https://web.archive.org/web/20161021004725/https://puppet.com/resources/white-paper/2015-state-devops-report"><strong>Puppet's download form for the report</strong></a>
     </p>
     <br clear="all"/>
 </div>
