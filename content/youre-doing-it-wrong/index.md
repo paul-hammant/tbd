@@ -104,3 +104,27 @@ that was never ready for their eyes. The fix is for the team to provide what is 
 on the workstation, augmented by [leased pre-push capacity](/fast-green-builds/#leased-pre-push-capacity) where the workstation alone
 cannot cover the matrix.
 
+
+## Committing a version-number bump to the trunk after each release
+
+The Maven release plugin made this habit popular: cut release 1.4.0, then commit "prepare for next development iteration"
+to the trunk, changing `1.4.0-SNAPSHOT` to `1.5.0-SNAPSHOT` in every `pom.xml`. Other ecosystems have equivalents: edits to
+`package.json`, `Cargo.toml`, a `VERSION` file or a constant in the source, committed by a person or a bot after the
+release.
+
+Those commits do no development work. They clutter the trunk's history, and because they touch files that every module
+or package shares, they conflict with whatever else is in flight. They also race with the rest of the team's pushes: the
+release process has to push to the trunk at a moment when other developers are pushing too, and a release that fails
+part-way through can leave the trunk with a half-applied version change.
+
+To avoid that race, teams often freeze the trunk while the release runs. They post "nobody push, release in progress"
+in the team chat, lock the branch, or switch off merges for a while. That is a code freeze, and a doing-it-wrong of its
+own (see [no code freeze](/observed-habits/#no-code-freeze) and
+[every day not being the same](#every-day-not-being-the-same-for-developers) above). Freezing the trunk so a robot can
+write a number into a file is about the worst reason to do it.
+
+The version is a property of the release, not of the source. Give it to the build from outside: the tag you
+[release from](/release-from-trunk/), the name of the [release branch](/branch-for-release/), or the CI server's build
+number. Pass it to the build tool as an argument or derive it from `git describe` (Maven's CI-friendly `${revision}`,
+or tools such as setuptools-scm and GitVersion, do this). The trunk can carry a placeholder such as `0.0.0-dev` or
+`main-SNAPSHOT` permanently, and nobody ever has to commit a change to it.
