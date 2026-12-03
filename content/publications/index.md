@@ -83,7 +83,7 @@ Translations: <a href="http://www.amazon.cn/gp/product/B005V9BB1M?tag=contindeli
         <em>The DevOps Handbook: How to Create World-Class Agility, Reliability, and Security in Technology Organizations</em><br/>
         by Gene Kim, Jez Humble, Patrick Debois, John Willis, John Allspaw
         <br/>
-        <a href="https://www.amazon.com/dp/B01M9ASFQ3"><strong>Amazon </strong>(hardback, kindle)</a>
+        <a href="https://www.amazon.com/dp/1942788002"><strong>Amazon </strong>(hardback, kindle)</a>
         <br/>
         <a href="https://web.archive.org/web/20200520143146/http://shop.oreilly.com:80/product/9781942788003.do"><strong>O'Reilly </strong>(pdf, epub, mobi)</a>
         <br/>

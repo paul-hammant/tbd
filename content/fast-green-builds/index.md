@@ -263,7 +263,8 @@ Better setups verify each change before it lands in the trunk, rather than after
 * **Per-commit CI with a speculative merge**: build the change as if it had already been merged to trunk (see
   [Game Changers](/game-changers/#traviscis-per-commit-speculative-mergeability-analysis-2012)).
 * **Merge queues** (or commit queues): serialize changes, and verify each one against what the trunk will actually be when it lands
-  (see [Merge queues go mainstream](/game-changers/#merge-queues-go-mainstream-2023)).
+  (see [Merge queues go mainstream](/game-changers/#merge-queues-go-mainstream-2023)). Uber's SubmitQueue is a large-scale
+  example{{< ext url="https://doi.org/10.1145/3302424.3303970" >}}.
 * **Automatic revert** as the backstop: if a commit does break the trunk build, revert it quickly, by a build cop or a bot, rather
   than fix forward while everyone waits (see [Build Cop](/observed-habits/#build-cop)).
 

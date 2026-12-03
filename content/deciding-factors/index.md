@@ -119,7 +119,9 @@ of the motivations to their Git Virtual File System (~~GitVFS~~ ~~GVFS~~ VFS for
 
 We were sure that within a few years, Git would be able to handle huge scale too. Whether with the Microsoft technologies, or 
 something else. It largely has: partial clone, sparse-checkout and Scalar are all in Git itself now. Git's "pull before you push"
-serialization point remains though, which is what merge queues address (above).
+serialization point remains though, which is what merge queues address (above). So does the load on the Git server itself
+when thousands of automated systems each clone and fetch a large monorepo: Uber's answer to that was GitFarm, Git operations as a
+service against pre-warmed checkouts{{< ext url="https://www.uber.com/blog/gitfarm-as-a-service/" >}}.
 
 ## Conway's Law
 

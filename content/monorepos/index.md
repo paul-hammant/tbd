@@ -33,7 +33,10 @@ And some secondary goals:
 * Allow bisecting towards the root cause of a prod bug to be effected on multiple (potentially dissimilar) modules at the same time
 
 Google and Facebook are the most famous organizations that rest development on a single company-wide trunk, that
-fits the monorepo design. Netflix and Uber (iOS application) disclosed in 2017 that they do too. 
+fits the monorepo design. Netflix and Uber (iOS application) disclosed in 2017 that they do too. Uber's later write-ups show
+what that scale costs: cloning their Go monorepo takes around 15 minutes, which led them to build GitFarm, pre-warmed sandboxed
+checkouts served as a service rather than cloned by every automated system{{< ext url="https://www.uber.com/blog/gitfarm-as-a-service/" >}}, and SubmitQueue, a merge queue that keeps
+the trunk green{{< ext url="https://doi.org/10.1145/3302424.3303970" >}}.
 
 {{< warning title="Risk of chaotic directory layout" >}}
 Google's co-mingled applications and services sit within highly structured and uniform source trees. A Java

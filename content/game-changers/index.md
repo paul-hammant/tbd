@@ -604,6 +604,10 @@ Zuul{{< ext url="https://zuul-ci.org/" >}} did the same for Gerrit. GitLab added
 generally available in July 2023{{< ext url="https://github.blog/news-insights/product-news/github-merge-queue-is-generally-available/" >}},
 after which bors-ng's maintainers deprecated their public service in its favour.
 
+At monorepo scale, Uber's SubmitQueue keeps their main branch green for thousands of commits a day, as described in the EuroSys 2019
+paper "Keeping Master Green at Scale"{{< ext url="https://doi.org/10.1145/3302424.3303970" >}}. Uber report that more than 4,500 of their
+engineers use it daily{{< ext url="https://www.uber.com/blog/slashing-ci-costs-at-uber/" >}}.
+
 A merge queue solves the "race to push" for a busy trunk (see [peak commit frequency](/deciding-factors/#peak-commit-frequency)) by serializing
 changes and verifying each one against what trunk will actually be when it lands. With it built in to the dominant platform, teams of any size can have
 it with a setting rather than a project. It matters more still for [coding agents](#coding-agents-2024-onwards), whose commit rate makes the race to push
