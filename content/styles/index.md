@@ -27,6 +27,8 @@ you have trade-offs for each of the three:
 
 ![](/styles/styles-tradeoffs.png)
 
+Agentic coding uses these three, and may yet produce a fourth: see [with coding agents](#with-coding-agents) below.
+
 ## Committing Straight to the Trunk
 
 Suitable for active committer counts between 1 and 100, for the same repository
@@ -101,6 +103,110 @@ Today, patch review systems include Gerrit, Rietveld and Phabricator. The latter
 involvement.  These are not branches of course, they are held outside source-control in a relational schema. Their reason 
 for existence is to marshal pending changes, before they arrive in trunk/main and to guarantee they are good to be 
 integrated.
+
+## With coding agents
+
+Coding agents have not, so far, created a new way of getting changes into the trunk. They use the three above. What they
+have changed is the cost of the work around integration, and that may yet produce a fourth style.
+
+### Agents reconcile divergence
+
+All three styles have the same costly moment: work that went in a different direction from the trunk has to be
+reconciled with it. A short-lived feature branch is rebased onto a trunk that moved on, a patch-set in review goes
+stale and is reworked, a bug fix is cherry-picked to a release branch whose code has drifted, or a patch written
+against one version of the code is applied to another. For decades humans did that with three-way merge tools, and
+those tools work on lines of text. They cannot tell what either side meant, so the human had to. That took
+seniority, and a particular mental skill: holding the common ancestor, "theirs", "ours" and the provisional
+combination in your head at once, and seeing past the interstitial changes that had landed in between, where they
+did not matter. It was a duty many developers avoided, and it was fraught with mistakes. Those mistakes are a large
+part of why the industry moved to smaller batch sizes: first the intention to integrate daily, then the reality of
+integrating many times a day at higher throughput. Tools that understood the code, such as
+[PlasticSCM's semantic merge](/game-changers/#plasticscms-semantic-merge-2013), helped only a little.
+
+Coding agents, frontier models or not, work in a trunk-ish way by default: small changes, integrated often. And they
+now reconcile divergent work with a speed and accuracy that no team of humans could match, however skilled the team,
+however good its three-way merge tool and training. Given a short plain-English prompt, an agent can read the intent
+of both sides, rewrite one change in terms of the other's refactoring, carry a fix across a rename or a moved module,
+redo a cherry-pick the tooling refused, and split a tangled change into separate refactoring and functional commits.
+It can do that across several branches or patch-sets at once, with or without sub-agents of its own. Merges that
+humans would have been horrified to attempt a year or two ago are now routine.
+
+That benefits all three styles: the agent rebasing before a push straight to the trunk, refreshing a stale pull
+request, or reworking a patch-set. And it is the foundation of agent-batched delivery (below), which would not be
+workable without it.
+
+There is a condition: a **super solid repo**. The agent knows it got a merge right only because a fast, comprehensive
+build tells it so (see [the importance of a local build](#the-importance-of-a-local-build) below, and
+[fast, green builds](/fast-green-builds/)). Good tests means the same shape as always (see
+[tiered tests](/fast-green-builds/#tiered-tests)): plenty of pure unit (or spec) tests, then component and service
+tests, and a smaller number close to "full stack". Those cover the functional behaviour that business users and
+product owners value, and non-functional (or cross-functional) tests such as performance and security sit alongside
+them. Without good tests the agent will produce a merge that compiles, looks plausible and is wrong, and it will do it
+quickly.
+
+This is not permission for long-lived branches. Merge cost was only one of the reasons for Trunk-Based Development.
+Divergent work still hides integration problems from the rest of the team, delays feedback, and piles up review
+that someone has to do. What changes is the cost of the short divergence that all three styles allow, and of the
+cherry-picks that [branch for release](/branch-for-release/) relies on. Both fall close to zero.
+
+### Agent-batched delivery
+
+A developer gives a coding agent a larger intention: deliver A, B and C. The agent may work through them in series as a
+solo agent. Or it may farm facets of the larger thing out to sub-agents (with or without a skill that tells them how),
+each working in its own Git worktree, or, much less often these days, in a separate clone/checkout. Either way there is
+divergence on several fronts at once, private to the agent and short-lived: minutes or hours, not days. The agent then
+reconciles the facets with each other and with a trunk that has moved on meanwhile, runs the build, and delivers A, B
+and C as a batch. The worktrees are deleted afterwards, just as short-lived feature branches are.
+
+That batch should still land as a series of small, separately buildable commits, not one squashed lump, so that humans
+can review it and a bad commit can be reverted without taking the others with it. Unfinished facets go in behind
+[feature flags](/feature-flags/) or [branch by abstraction](/branch-by-abstraction/), as they would for a human. And the
+batch should be sized like a story, not a specification: beware [waterfall in miniature](/deciding-factors/#waterfall).
+
+From the trunk it is the rest of the pipeline, and agents take part there too: Continuous Delivery into QA and UAT
+environments, [branch for release](/branch-for-release/) for teams whose release cadence needs it, with the agent doing
+the cherry-picks, and Continuous Deployment (the firehose) into production for teams that release every green commit.
+
+Is this a fourth style? Not yet. Each of the three styles is a route into the trunk, and the batch has no route of its
+own: the agent pushes straight to the trunk, opens a pull request (or a stack of them), or uploads patch-sets for review.
+The worktrees and sub-agents are local and private, like a human developer's local branches and stash, which
+Trunk-Based Development always allowed. There are more of them and they move faster, but they are the same kind of thing.
+
+### A fourth style would need a new VCS
+
+Each of the three styles arrived with a tooling change. Committing straight to the trunk was what centralized VCS
+offered. Short-lived feature branches became a style when Git made branching cheap and GitHub added pull requests.
+Patch review became a style when Google built Mondrian alongside Perforce. A fourth style would need the same: a route
+into the trunk designed for many agents writing at once.
+
+There are signs that it is being built. Anthropic have written about redesigning source control for an AI-native
+company's commit rate{{< ext url="https://www.anthropic.com/engineering/redesigning-source-control" >}}. Jeff Dean's
+startup Discovery Loop (43 people, a $1.2B seed round in December 2026) built its own version control system, among
+other infrastructure{{< ext url="https://techcrunch.com/2026/12/02/jeff-deans-new-startup-discovery-loop-raises-whopping-1-2b-seed/" >}},
+and Dean credits Russ Cox with it{{< ext url="https://x.com/JeffDean/status/2128319771779473409" >}}. Neither has
+published a design, so what follows is a prediction.
+
+The clues are in things already described on this site, and most of them move facets of the work from the developer's
+machine to the server:
+
+* **Workspaces on the server, shaped by intention.** Instead of local worktrees or full clones, each agent works in a
+  workspace the server holds and keeps rebased on the trunk, holding just what its task needs. Google did the subsetting
+  for humans first with [gcheckout](/expanding-contracting-monorepos/#gcheckoutsh) (2004/5), which rewrote a Perforce client-spec
+  from the BUILD-file graph of what a developer intended, then with CitC on top of Piper (2012). Uber's GitFarm is close to the
+  same idea rebuilt in front of Git, as an API for automated systems{{< ext url="https://www.uber.com/blog/gitfarm-as-a-service/" >}}{{< ext url="https://arxiv.org/abs/2604.11977" >}}.
+  An agent knows its intention exactly, so it could expand and contract its workspace as the task does.
+* **Builds on the server, before the push.** [Leased pre-push capacity](/fast-green-builds/#leased-pre-push-capacity)
+  and remote build execution already run a developer's build elsewhere. Made part of the VCS, the build would be part of
+  integration rather than something before it.
+* **Reconciliation on the server.** Today a [merge queue](/game-changers/#merge-queues-go-mainstream-2023) rejects a
+  change that no longer fits and sends it back. A future one would have an agent reconcile the change and re-verify it,
+  in the queue, at a rate of a commit every few seconds.
+* **The batch as a first-class unit.** A, B and C carried as one object that is reviewed, verified and reverted
+  together, while still being made of small commits. Stacked diffs and
+  [Jujutsu's change IDs](/game-changers/#jujutsu-and-metas-sapling-2019-and-2022-onwards) are early steps.
+
+When one of those becomes the usual way into the trunk, agent-batched delivery becomes a fourth style, with its own
+place on the diagram above.
 
 ## The Importance of a Local build
 
