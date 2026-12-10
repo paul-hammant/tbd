@@ -111,66 +111,57 @@ have changed is the cost of the work around integration, and that may yet produc
 
 ### Agents reconcile divergence
 
-All three styles have the same costly moment: work that went in a different direction from the trunk has to be
-reconciled with it. A short-lived feature branch is rebased onto a trunk that moved on, a patch-set in review goes
-stale and is reworked, a bug fix is cherry-picked to a release branch whose code has drifted, or a patch written
-against one version of the code is applied to another. For decades humans did that with three-way merge tools, and
-those tools work on lines of text. They cannot tell what either side meant, so the human had to. That took
-seniority, and a particular mental skill: holding the common ancestor, "theirs", "ours" and the provisional
-combination in your head at once, and seeing past the interstitial changes that had landed in between, where they
-did not matter. It was a duty many developers avoided, and it was fraught with mistakes. Those mistakes are a large
-part of why the industry moved to smaller batch sizes: first the intention to integrate daily, then the reality of
-integrating many times a day at higher throughput. Tools that understood the code, such as
+All three styles have the same costly moment: work that went a different way from the trunk has to be reconciled
+with it. A short-lived branch is rebased onto a trunk that moved on, a stale patch-set is reworked, a bug fix is
+cherry-picked to a release branch whose code has drifted, or a patch is applied to a different version of the code.
+For decades humans did this with three-way merge tools that work on lines of text and cannot tell what either side
+meant. So the human had to work it out. That took seniority, and a particular mental skill: holding the common
+ancestor, "theirs", "ours" and the provisional combination in your head at once, and seeing past interstitial changes
+that did not matter. Many developers avoided the job, and it was fraught with mistakes. Those mistakes are a large
+part of why the industry moved to smaller batches: first the intention to integrate daily, then the reality of
+integrating many times a day. Tools that understood the code, such as
 [PlasticSCM's semantic merge](/game-changers/#plasticscms-semantic-merge-2013), helped only a little.
 
-Coding agents, frontier models or not, work in a trunk-ish way by default: small changes, integrated often. And they
-now reconcile divergent work with a speed and accuracy that no team of humans could match, however skilled the team,
-however good its three-way merge tool and training. Given a short plain-English prompt, an agent can read the intent
-of both sides, rewrite one change in terms of the other's refactoring, carry a fix across a rename or a moved module,
-redo a cherry-pick the tooling refused, and split a tangled change into separate refactoring and functional commits.
-It can do that across several branches or patch-sets at once, with or without sub-agents of its own. Merges that
-humans would have been horrified to attempt a year or two ago are now routine.
+Coding agents, frontier models or not, work in a trunk-ish way by default: small changes, integrated often. They now
+reconcile divergent work faster and more accurately than any team of humans could, however skilled the team and
+however good its merge tools. Given a short plain-English prompt, an agent reads the intent of both sides. It can
+rewrite one change in terms of the other's refactoring, carry a fix across a rename or a moved module, redo a
+cherry-pick the tooling refused, and split a tangled change into refactoring and functional commits. It can do that
+across several branches or patch-sets at once, with or without sub-agents of its own. Merges that humans would have
+been horrified to attempt a year or two ago are now routine. Every style benefits, and agent-batched delivery (below)
+would not be workable without it.
 
-That benefits all three styles: the agent rebasing before a push straight to the trunk, refreshing a stale pull
-request, or reworking a patch-set. And it is the foundation of agent-batched delivery (below), which would not be
-workable without it.
+The condition is a **super solid repo**. The agent knows a merge is right only because a fast, comprehensive build
+says so (see [the importance of a local build](#the-importance-of-a-local-build) and
+[fast, green builds](/fast-green-builds/)). That means the usual [tiered tests](/fast-green-builds/#tiered-tests):
+plenty of pure unit (or spec) tests, then component and service tests, and a smaller number close to "full stack".
+They cover the functional behaviour that business users and product owners value, with non-functional (or
+cross-functional) tests such as performance and security alongside. Without them the agent will produce a merge that
+compiles, looks plausible and is wrong, and it will do it quickly.
 
-There is a condition: a **super solid repo**. The agent knows it got a merge right only because a fast, comprehensive
-build tells it so (see [the importance of a local build](#the-importance-of-a-local-build) below, and
-[fast, green builds](/fast-green-builds/)). Good tests means the same shape as always (see
-[tiered tests](/fast-green-builds/#tiered-tests)): plenty of pure unit (or spec) tests, then component and service
-tests, and a smaller number close to "full stack". Those cover the functional behaviour that business users and
-product owners value, and non-functional (or cross-functional) tests such as performance and security sit alongside
-them. Without good tests the agent will produce a merge that compiles, looks plausible and is wrong, and it will do it
-quickly.
-
-This is not permission for long-lived branches. Merge cost was only one of the reasons for Trunk-Based Development.
-Divergent work still hides integration problems from the rest of the team, delays feedback, and piles up review
-that someone has to do. What changes is the cost of the short divergence that all three styles allow, and of the
-cherry-picks that [branch for release](/branch-for-release/) relies on. Both fall close to zero.
+This is not permission for long-lived branches. Merge cost was only one reason for Trunk-Based Development. Divergent
+work still hides integration problems, delays feedback, and piles up review. What changes is the cost of short
+divergence and of the cherry-picks that [branch for release](/branch-for-release/) relies on: both fall close to zero.
 
 ### Agent-batched delivery
 
-A developer gives a coding agent a larger intention: deliver A, B and C. The agent may work through them in series as a
-solo agent. Or it may farm facets of the larger thing out to sub-agents (with or without a skill that tells them how),
-each working in its own Git worktree, or, much less often these days, in a separate clone/checkout. Either way there is
-divergence on several fronts at once, private to the agent and short-lived: minutes or hours, not days. The agent then
-reconciles the facets with each other and with a trunk that has moved on meanwhile, runs the build, and delivers A, B
-and C as a batch. The worktrees are deleted afterwards, just as short-lived feature branches are.
+A developer gives a coding agent a larger intention: deliver A, B and C. The agent may work through them in series.
+Or it may farm facets out to sub-agents (with or without a skill that tells them how), each in its own Git worktree,
+or, much less often now, a separate clone. That divergence is private to the agent and short-lived: minutes or hours,
+not days. The agent reconciles the facets with each other and with the trunk as it moved on, runs the build, and
+delivers the batch.
 
-That batch should still land as a series of small, separately buildable commits, not one squashed lump, so that humans
-can review it and a bad commit can be reverted without taking the others with it. Unfinished facets go in behind
-[feature flags](/feature-flags/) or [branch by abstraction](/branch-by-abstraction/), as they would for a human. And the
-batch should be sized like a story, not a specification: beware [waterfall in miniature](/deciding-factors/#waterfall).
+The batch should still land as small, separately buildable commits, so humans can review it and one bad commit can be
+reverted alone. Unfinished facets go behind [feature flags](/feature-flags/) or
+[branch by abstraction](/branch-by-abstraction/). And the batch should be sized like a story, not a specification:
+beware [waterfall in miniature](/deciding-factors/#waterfall). From the trunk, agents take part in the rest of the
+pipeline too. That means Continuous Delivery into QA and UAT, [branch for release](/branch-for-release/) where the
+cadence needs it, and Continuous Deployment (the firehose) into production.
 
-From the trunk it is the rest of the pipeline, and agents take part there too: Continuous Delivery into QA and UAT
-environments, [branch for release](/branch-for-release/) for teams whose release cadence needs it, with the agent doing
-the cherry-picks, and Continuous Deployment (the firehose) into production for teams that release every green commit.
-
-Is this a fourth style? Not yet. Each of the three styles is a route into the trunk, and the batch has no route of its
-own: the agent pushes straight to the trunk, opens a pull request (or a stack of them), or uploads patch-sets for review.
-The worktrees and sub-agents are local and private, like a human developer's local branches and stash, which
-Trunk-Based Development always allowed. There are more of them and they move faster, but they are the same kind of thing.
+Is this a fourth style? Not yet. Each style is a route into the trunk, and the batch has no route of its own: the
+agent pushes straight to the trunk, opens a pull request (or a stack of them), or uploads patch-sets. The worktrees
+and sub-agents are like a human developer's local branches and stash, which Trunk-Based Development always allowed.
+There are more of them, and they move faster, but they are the same kind of thing.
 
 ### A fourth style would need a new VCS
 
