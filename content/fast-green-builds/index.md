@@ -56,6 +56,8 @@ Distribution is switched on or off in the build's own configuration. Examples:
 * Cloud development environments like GitHub Codespaces{{< ext url="https://github.com/features/codespaces" >}} and
   Ona (formerly Gitpod){{< ext url="https://ona.com" >}}
 * `act`{{< ext url="https://github.com/nektos/act" >}}, which runs GitHub Actions workflows locally
+* Depot CI{{< ext url="https://depot.dev/docs/ci/how-to-guides/manage-workflow-runs#run-workflows-with-local-changes" >}}, a hosted service whose
+  `depot ci run` command runs GitHub Actions workflows against the local working tree, without a commit or push
 * Plain VMs and containers in any cloud or closet, driven over SSH or a remote Docker context
 * Google's 2006 Selenium farm, from which developers leased browsers in parallel (see [Game Changers](/game-changers/#selenium-farm-2006))
 
